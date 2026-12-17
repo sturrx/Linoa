@@ -7,15 +7,6 @@
 // 0. Image Pool & Constants
 // ----------------------------------
 
-const SALON_IMAGES = [
-    "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80"
-];
-
 const DAY_LABELS = [
     ["monday", "週一"],
     ["tuesday", "週二"],
@@ -236,8 +227,9 @@ function escapeHtml(str) {
         .replace(/'/g, "&#39;");
 }
 
-function getSalonImage(index) {
-    return SALON_IMAGES[index % SALON_IMAGES.length];
+function getSalonImage(salon, index = 0) {
+    const num = String(index + 1).padStart(2, "0");
+    return `images/${num}_${salon.id}.jpg`;
 }
 
 function formatPriceText(salon) {
@@ -352,7 +344,8 @@ function renderSalonCards() {
 
     visibleList.forEach((salon) => {
         const originalIndex = allSalons.findIndex((item) => item.id === salon.id);
-        const imageUrl = getSalonImage(originalIndex >= 0 ? originalIndex : 0);
+        const safeIndex = originalIndex >= 0 ? originalIndex : 0;
+        const imageUrl = getSalonImage(salon, safeIndex);
         const isFav = favoriteIds.has(salon.id);
         const ratingInfo = formatRating(salon.rating);
         const priceInfo = formatPriceText(salon);
@@ -439,10 +432,11 @@ function openDetailModal(salonId) {
 
     currentDetailSalon = salon;
     const originalIndex = allSalons.findIndex((s) => s.id === salonId);
+    const safeIndex = originalIndex >= 0 ? originalIndex : 0;
     const isFav = favoriteIds.has(salon.id);
     const ratingInfo = formatRating(salon.rating);
 
-    document.getElementById("detailImage").src = getSalonImage(originalIndex >= 0 ? originalIndex : 0);
+    document.getElementById("detailImage").src = getSalonImage(salon, safeIndex);
     document.getElementById("detailImage").alt = salon.name;
     document.getElementById("detailArea").textContent = salon.area || "沙鹿區";
     document.getElementById("detailRating").textContent = ratingInfo.text;
