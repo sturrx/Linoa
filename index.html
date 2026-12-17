@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Linoa | 沙鹿區美髮沙龍探索平台</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==================================
+         MAIN SALON DIRECTORY VIEW
+    ================================== -->
+    <div id="mainSiteView" class="app-view active">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="container-fluid header-inner">
+
+                <a href="#home" class="logo" data-route="home">Linoa</a>
+
+                <nav class="navigation">
+                    <a href="#home" class="nav-link active" data-section="home">首頁</a>
+                    <a href="#search" class="nav-link" data-section="search">搜尋</a>
+                    <a href="#salons" class="nav-link" data-section="salons">沙龍一覽</a>
+                    <a href="#about" class="nav-link" data-section="about">關於資料</a>
+                    <span class="nav-divider">|</span>
+                    <a href="#mypage" class="nav-link mypage" id="navMypageLink">My Page</a>
+                    <a href="#login" class="login-button" id="navAuthButton">Log In</a>
+                </nav>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="開啟選單">
+                    ☰
+                </button>
+
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+
+            <!-- Hero Section -->
+            <section class="hero" id="home">
+
+                <div class="hero-container">
+
+                    <!-- Left Content -->
+                    <div class="hero-content">
+
+                        <h1>
+                            在沙鹿，遇見屬於妳的美麗時光。
+                        </h1>
+
+                        <p class="hero-description">
+                            Linoa 是一個專為臺中市沙鹿區打造的美髮沙龍探索平台。<br>
+                            彙整靜宜・北勢、沙鹿市區、鎮南路與自強路等周邊共 <span id="heroSalonCount">20</span> 間在地髮廊資訊，<br>
+                            從洗剪、燙染、縮毛矯正到專業頭皮養護，<br>
+                            都能依照地區、服務項目與評分快速篩選，找到最適合自己的理想沙龍。<br>
+                            不必再於社群與地圖間反覆比對，<br>
+                            讓每一次整理髮型，都成為一段放慢腳步、安心享受生活的美好時光。
+                        </p>
+
+                        <p class="english-message">
+                            Linoa — Your time, Your beauty in Shalu.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <a href="#salons" class="primary-button">
+                                探索沙龍
+                            </a>
+
+                            <a href="#mypage" class="text-button" id="heroMypageLink">
+                                My Page
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Image -->
+                    <div class="hero-image">
+                        <img src="images/home.webp" alt="Linoa 美髮沙龍室內空間">
+                    </div>
+
+                </div>
+
+                <!-- Filter Search Card (Replaces Price Calculator while keeping identical UI) -->
+                <div class="price-card" id="search">
+
+                    <div class="price-title">
+                        <span class="price-circle"></span>
+                        <strong>快速搜尋沙鹿沙龍</strong>
+                    </div>
+
+                    <div class="price-form">
+
+                        <div class="price-item">
+                            <label for="filterArea">地區</label>
+                            <select id="filterArea">
+                                <option value="">全部地區</option>
+                            </select>
+                        </div>
+
+                        <div class="price-item">
+                            <label for="filterService">服務項目</label>
+                            <select id="filterService">
+                                <option value="">全部服務</option>
+                            </select>
+                        </div>
+
+                        <div class="price-item">
+                            <label for="filterKeyword">關鍵字</label>
+                            <input type="text" id="filterKeyword" placeholder="店名、特色或地址">
+                        </div>
+
+                        <button type="button" class="search-button" id="searchButton">
+                            Search
+                        </button>
+
+                    </div>
+
+                    <p class="price-result" id="searchSummary" aria-live="polite"></p>
+
+                </div>
+
+            </section>
+
+            <!-- Salon Directory Section -->
+            <section class="service-menu" id="salons">
+
+                <!-- Title -->
+                <div class="service-heading">
+                    <p class="section-subtitle">SHALU HAIR SALONS</p>
+                    <h2>沙鹿區美髮沙龍一覽</h2>
+                    <p id="salonMetaDesc">
+                        收錄臺中市沙鹿區公開資訊可查之美髮店家，可點擊卡片查看營業時間、價目表與預約方式。
+                    </p>
+                </div>
+
+                <!-- Category / Area Quick Tabs -->
+                <div class="service-tabs" id="areaTabs">
+                    <button type="button" class="tab-button active" data-area="">全部</button>
+                    <button type="button" class="tab-button" data-area="靜宜・北勢">靜宜・北勢</button>
+                    <button type="button" class="tab-button" data-area="沙鹿市區">沙鹿市區</button>
+                    <button type="button" class="tab-button" data-area="鎮南路周邊">鎮南路周邊</button>
+                    <button type="button" class="tab-button" data-area="自強路周邊">自強路周邊</button>
+                    <button type="button" class="tab-button" data-area="favorites">♡ 我的收藏</button>
+                </div>
+
+                <!-- Active Filter / Reset Bar -->
+                <div class="filter-toolbar">
+                    <div class="filter-status" id="filterStatusText">顯示全部</div>
+                    <div class="filter-controls">
+                        <label class="toggle-chip">
+                            <input type="checkbox" id="filterRatedOnly">
+                            僅顯示有評分店家
+                        </label>
+                        <button type="button" class="reset-filter-btn" id="resetFilterButton">清除篩選</button>
+                    </div>
+                </div>
+
+                <!-- Salon Grid -->
+                <div class="hair-grid" id="salonGrid">
+                    <!-- Rendered dynamically from salons.json -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <p>找不到符合條件的沙龍，請試著調整篩選條件或關鍵字。</p>
+                    <button type="button" class="show-more-button" id="emptyResetButton">顯示全部</button>
+                </div>
+
+                <!-- Show More -->
+                <div class="show-more-area">
+                    <button type="button" id="showMoreButton" class="show-more-button">
+                        Show more salons
+                    </button>
+
+                    <span class="hair-count" id="salonCount">0 Salons</span>
+                </div>
+
+            </section>
+
+            <!-- About Data / Notes Section -->
+            <section class="extra-section" id="about">
+                <p class="section-subtitle">DATA NOTES</p>
+                <h2>關於收錄資料</h2>
+                <div class="notes-card" id="metaNotesContainer">
+                    <!-- Rendered from salons.json meta.notes -->
+                </div>
+            </section>
+
+            <!-- My Page CTA Section -->
+            <section class="extra-section mypage-cta-section" id="mypage">
+                <p class="section-subtitle">MY PAGE</p>
+                <h2>會員專區</h2>
+                <p>查看收藏沙龍、預約紀錄與個人資料（前端展示畫面）。</p>
+                <button type="button" class="primary-button mt-3" id="sectionMypageButton">
+                    前往會員中心
+                </button>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <a href="#home" class="footer-logo">Linoa</a>
+            <p>Linoa — Your time, Your beauty.</p>
+            <p>© 2026 Linoa Hair Salon Directory. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+
+    <!-- ==================================
+         SALON DETAIL VIEW (Modal Overlay)
+    ================================== -->
+    <div class="detail-modal-backdrop" id="salonDetailModal" aria-hidden="true">
+        <div class="detail-modal-box" role="dialog" aria-modal="true" aria-labelledby="detailName">
+
+            <button type="button" class="detail-close-btn" id="closeDetailBtn" aria-label="關閉視窗">✕</button>
+
+            <div class="detail-grid">
+                <div class="detail-image-col">
+                    <img id="detailImage" src="" alt="沙龍圖片">
+                    <div class="detail-badge-row" id="detailTags"></div>
+                </div>
+
+                <div class="detail-info-col">
+                    <div class="detail-area-row">
+                        <span class="detail-area-pill" id="detailArea"></span>
+                        <span class="detail-rating" id="detailRating"></span>
+                    </div>
+
+                    <div class="detail-title-row">
+                        <h2 id="detailName"></h2>
+                        <button type="button" class="favorite detail-fav-btn" id="detailFavoriteBtn"
+                            aria-label="加入收藏">♡</button>
+                    </div>
+
+                    <p class="detail-description" id="detailDescription"></p>
+
+                    <div class="detail-meta-list">
+                        <div>
+                            <span class="meta-label">地址</span>
+                            <span class="meta-value" id="detailAddress"></span>
+                        </div>
+                        <div>
+                            <span class="meta-label">電話</span>
+                            <span class="meta-value" id="detailPhone"></span>
+                        </div>
+                        <div>
+                            <span class="meta-label">價格等級</span>
+                            <span class="meta-value" id="detailPriceLevel"></span>
+                        </div>
+                        <div>
+                            <span class="meta-label">預約方式</span>
+                            <span class="meta-value" id="detailBookingMethod"></span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>服務項目</h3>
+                        <div class="service-pill-list" id="detailServices"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>價目表參考</h3>
+                        <div id="detailMenus"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>營業時間</h3>
+                        <p class="hours-note" id="detailHoursNote" style="display: none;"></p>
+                        <div class="hours-grid" id="detailHours"></div>
+                    </div>
+
+                    <div class="detail-links" id="detailLinks"></div>
+
+                    <div class="detail-actions">
+                        <button type="button" class="account-button detail-reserve-btn" id="openReservePreviewBtn">
+                            立即預約
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==================================
+         BOOKING PREVIEW MODAL (UI ONLY)
+    ================================== -->
+    <div class="custom-modal-backdrop" id="bookingPreviewModal" aria-hidden="true">
+        <div class="custom-modal-box booking-preview-box" role="dialog" aria-modal="true">
+            <p class="account-subtitle">RESERVATION PREVIEW</p>
+            <h3 id="bookingSalonName">預約</h3>
+            <p class="booking-preview-note">此為前端課程展示用畫面，預約表單僅提供介面示意，不會實際寫入資料庫。</p>
+
+            <form id="bookingPreviewForm">
+                <div class="form-group text-start">
+                    <label for="bookDate">希望日期</label>
+                    <input type="date" id="bookDate" required>
+                </div>
+                <div class="form-group text-start">
+                    <label for="bookTime">希望時段</label>
+                    <select id="bookTime">
+                        <option>10:00</option>
+                        <option>11:30</option>
+                        <option>14:00</option>
+                        <option>16:00</option>
+                        <option>18:00</option>
+                    </select>
+                </div>
+                <div class="form-group text-start">
+                    <label for="bookService">預約項目</label>
+                    <select id="bookService"></select>
+                </div>
+                <div class="custom-modal-actions mt-3">
+                    <button type="button" class="modal-btn modal-btn-cancel" id="cancelBookingModalBtn">取消</button>
+                    <button type="submit" class="modal-btn modal-btn-confirm">送出預約（示意）</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ==================================
+         LOGIN VIEW (UI ONLY, Same HTML)
+    ================================== -->
+    <div id="loginView" class="app-view">
+
+        <header class="account-header">
+            <a href="#home" class="account-logo" data-back-home>Linoa</a>
+            <a href="#home" class="back-home" data-back-home>Back to Home</a>
+        </header>
+
+        <main class="login-container">
+
+            <div class="login-card">
+
+                <p class="account-subtitle">WELCOME TO LINOA</p>
+                <h1 id="authHeading">會員登入</h1>
+                <p class="login-description" id="authDescription">
+                    此為前端介面展示畫面，登入後即可瀏覽會員中心範例。
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="form-group" id="registerNameGroup" style="display: none;">
+                        <label for="registerName">姓名</label>
+                        <input type="text" id="registerName" placeholder="請輸入您的姓名">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">電子郵件</label>
+                        <input type="email" id="email" placeholder="example@pu.edu.tw" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">密碼</label>
+                        <input type="password" id="password" placeholder="請輸入任意密碼" required>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="remember-label">
+                            <input type="checkbox" id="remember">
+                            記住我
+                        </label>
+
+                        <a href="#" id="forgotPassword">忘記密碼？</a>
+                    </div>
+
+                    <p id="loginMessage" class="login-message" aria-live="polite"></p>
+
+                    <button type="submit" class="account-button" id="authSubmitButton">
+                        登入（介面展示）
+                    </button>
+
+                </form>
+
+                <div class="login-divider">
+                    <span id="authSwitchText">還不是會員嗎？</span>
+                </div>
+
+                <button type="button" class="register-link w-100" id="toggleRegisterMode">
+                    註冊新會員
+                </button>
+
+            </div>
+
+        </main>
+
+        <footer class="account-footer">
+            Linoa — Your time, Your beauty.
+            <p>© 2026 Linoa Hair Salon Directory.</p>
+        </footer>
+
+    </div>
+
+
+    <!-- ==================================
+         MY PAGE VIEW (UI ONLY, Same HTML)
+    ================================== -->
+    <div id="mypageView" class="app-view">
+
+        <header class="account-header">
+            <a href="#home" class="account-logo" data-back-home>Linoa</a>
+
+            <nav class="mypage-nav">
+                <a href="#home" data-back-home>首頁</a>
+                <a href="#salons" data-back-salons>沙鹿沙龍</a>
+                <span id="headerUser">會員中心</span>
+            </nav>
+        </header>
+
+        <main class="mypage-container">
+
+            <!-- Page Heading -->
+            <div class="mypage-heading">
+                <p class="account-subtitle">MY ACCOUNT</p>
+                <h1>會員中心</h1>
+                <p>歡迎回到 Linoa，此頁面為預約紀錄與會員介面示意。</p>
+            </div>
+
+            <div class="mypage-layout">
+
+                <!-- Sidebar -->
+                <aside class="mypage-sidebar">
+
+                    <div class="member-profile">
+                        <div class="member-avatar" id="memberAvatar">L</div>
+                        <h3 id="sidebarName">Linoa 會員</h3>
+                        <p>Welcome to Linoa</p>
+                    </div>
+
+                    <button type="button" class="side-menu active" data-page="reservationPage">
+                        <span>01</span>
+                        預約紀錄
+                    </button>
+
+                    <button type="button" class="side-menu" data-page="profilePage">
+                        <span>02</span>
+                        個人資料修改
+                    </button>
+
+                    <button type="button" class="side-menu logout-menu" id="logoutButton">
+                        <span>03</span>
+                        返回首頁
+                    </button>
+
+                </aside>
+
+                <!-- Content Area -->
+                <section class="mypage-content">
+
+                    <!-- Reservation Page -->
+                    <div class="content-page active" id="reservationPage">
+
+                        <div class="content-title">
+                            <div>
+                                <p class="account-subtitle">RESERVATION</p>
+                                <h2>預約紀錄（範例畫面）</h2>
+                            </div>
+                        </div>
+
+                        <div class="reservation-section">
+                            <h3>詳細預約狀態</h3>
+
+                            <div class="reservation-card">
+                                <div class="reservation-top">
+                                    <span class="reservation-status" id="reservationStatus">已確認</span>
+                                    <span class="reservation-number">No. LN20261217</span>
+                                </div>
+
+                                <h4 id="mockResTitle">Accord hair 靜宜北勢 — 不指定洗加剪</h4>
+
+                                <div class="reservation-info">
+                                    <div>
+                                        <span>預約日期</span>
+                                        <strong id="mockResDate">2026/12/25</strong>
+                                    </div>
+                                    <div>
+                                        <span>預約時間</span>
+                                        <strong id="mockResTime">14:00</strong>
+                                    </div>
+                                    <div>
+                                        <span>沙龍區域</span>
+                                        <strong id="mockResArea">靜宜・北勢</strong>
+                                    </div>
+                                    <div>
+                                        <span>預估金額</span>
+                                        <strong>NT$ 499</strong>
+                                    </div>
+                                </div>
+
+                                <div class="reservation-actions">
+                                    <button type="button" class="outline-button" id="cancelReservation">
+                                        取消預約（示意）
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reservation-section history-section">
+                            <h3>預約歷史</h3>
+
+                            <div class="history-card">
+                                <div>
+                                    <strong>2026/11/10</strong>
+                                    <p>沙鹿黎窩沙龍 — 剪髮＋護髮</p>
+                                    <span>沙鹿市區</span>
+                                </div>
+                                <span class="history-completed">已完成</span>
+                            </div>
+
+                            <div class="history-card">
+                                <div>
+                                    <strong>2026/09/20</strong>
+                                    <p>NS Hair Salon — 頭皮護理體驗</p>
+                                    <span>靜宜・北勢</span>
+                                </div>
+                                <span class="history-completed">已完成</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Profile Page -->
+                    <div class="content-page" id="profilePage">
+
+                        <div class="content-title">
+                            <div>
+                                <p class="account-subtitle">PERSONAL INFORMATION</p>
+                                <h2>個人資料修改（範例畫面）</h2>
+                            </div>
+                        </div>
+
+                        <div class="profile-card">
+                            <form id="profileForm">
+                                <div class="form-group">
+                                    <label for="profileName">姓名</label>
+                                    <input type="text" id="profileName" placeholder="請輸入姓名" value="Linoa 會員">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profileEmail">電子郵件</label>
+                                    <input type="email" id="profileEmail" value="member@example.com">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profilePhone">電話號碼</label>
+                                    <input type="tel" id="profilePhone" placeholder="請輸入電話號碼">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profileBirthday">生日</label>
+                                    <input type="date" id="profileBirthday">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profileGender">性別</label>
+                                    <select id="profileGender">
+                                        <option value="">請選擇</option>
+                                        <option value="女性">女性</option>
+                                        <option value="男性">男性</option>
+                                        <option value="其他">其他</option>
+                                        <option value="不願透露">不願透露</option>
+                                    </select>
+                                </div>
+
+                                <p id="profileMessage" class="profile-message" aria-live="polite"></p>
+
+                                <button type="submit" class="account-button">
+                                    儲存資料（示意）
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+        <footer class="account-footer">
+            Linoa — Your time, Your beauty.
+            <p>© 2026 Linoa Hair Salon Directory. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+
+    <!-- ==================================
+         CUSTOM MODAL & TOAST
+    ================================== -->
+    <div class="custom-modal-backdrop" id="customModal" aria-hidden="true">
+        <div class="custom-modal-box" role="dialog" aria-modal="true">
+            <p class="custom-modal-text" id="customModalText"></p>
+            <div class="custom-modal-actions" id="customModalActions"></div>
+        </div>
+    </div>
+
+    <div class="custom-toast" id="customToast" aria-live="polite"></div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

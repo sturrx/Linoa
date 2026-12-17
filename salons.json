@@ -1,0 +1,961 @@
+{
+  "meta": {
+    "title": "臺中市沙鹿區美髮沙龍資料",
+    "area": "臺中市沙鹿區",
+    "count": 20,
+    "updatedAt": "2026-12-17",
+    "currency": "TWD",
+    "timezone": "Asia/Taipei",
+    "notes": [
+      "收錄20間實際存在且公開資訊可查的沙鹿區美髮店家。",
+      "openingHours 為 null 代表該日營業時間未公開或可能公休，不代表確定休息；closedDays 僅填寫有公開依據的公休日。",
+      "menus 僅填寫公開資訊可確認的價格；空陣列代表尚未確認價格，請勿自行推測。",
+      "rating 為公開平台評分，未取得者為 null。",
+      "營業時間與價格可能變動，正式上線前應向店家再次確認。"
+    ]
+  },
+  "salons": [
+    {
+      "id": "li-world-salon",
+      "name": "沙鹿黎窩沙龍",
+      "category": "hair_salon",
+      "area": "沙鹿市區",
+      "address": "臺中市沙鹿區光華路390號",
+      "phone": "04-2663-1383",
+      "openingHours": {
+        "monday": "10:00-18:30",
+        "tuesday": "10:00-18:30",
+        "wednesday": "10:00-20:30",
+        "thursday": "10:00-19:30",
+        "friday": "10:00-19:30",
+        "saturday": "09:00-19:30",
+        "sunday": "09:00-19:30"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "剪髮",
+        "燙髮",
+        "染髮",
+        "護髮",
+        "頭皮養護",
+        "接髮"
+      ],
+      "tags": [
+        "燙染",
+        "頭皮養護"
+      ],
+      "description": "擅長各類燙染髮型，並重視頭皮與頭髮的修復保養。",
+      "menus": [],
+      "priceLevel": 3,
+      "rating": {
+        "score": 4.7,
+        "reviewCount": 139
+      },
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/207878859364034",
+        "instagram": "https://www.instagram.com/li_worlds",
+        "website": "https://g.page/r/CS7JIGc0xLgrEBE/review"
+      },
+      "location": {
+        "lat": 24.24342311,
+        "lng": 120.56641999
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "accord-hair-jingyi",
+      "name": "Accord hair 靜宜北勢",
+      "category": "hair_salon",
+      "area": "靜宜・北勢",
+      "address": "臺中市沙鹿區北勢東路722號",
+      "phone": "04-2652-0587",
+      "openingHours": {
+        "monday": null,
+        "tuesday": "10:00-19:30",
+        "wednesday": "10:00-19:30",
+        "thursday": "10:00-19:30",
+        "friday": "10:00-19:30",
+        "saturday": "10:00-19:30",
+        "sunday": "10:00-18:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "剪髮",
+        "燙髮",
+        "染髮",
+        "縮毛矯正",
+        "護髮"
+      ],
+      "tags": [
+        "學生商圈",
+        "縮毛矯正"
+      ],
+      "description": "位於靜宜、北勢一帶，提供剪、燙、染與縮毛矯正。",
+      "menus": [
+        {
+          "name": "不指定洗加剪",
+          "price": 499,
+          "currency": "TWD",
+          "note": "公開資訊所載方案，實際價格以店家為準"
+        }
+      ],
+      "priceLevel": 3,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/104498425769378",
+        "instagram": "https://www.instagram.com/accord_hair",
+        "website": "https://www.instagram.com/accord_hair/profilecard/?igsh=ZG9nc3Jja2I1ZHM4"
+      },
+      "location": {
+        "lat": 24.22974561,
+        "lng": 120.57122092
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "accord-hair-beishi-2",
+      "name": "Accord II 北勢店",
+      "category": "hair_salon",
+      "area": "靜宜・北勢",
+      "address": "臺中市沙鹿區北勢東路305號",
+      "phone": "04-2632-3058",
+      "openingHours": {
+        "monday": "10:00-19:30",
+        "tuesday": null,
+        "wednesday": "10:00-19:30",
+        "thursday": "10:00-19:30",
+        "friday": "10:00-19:30",
+        "saturday": "10:00-19:30",
+        "sunday": "10:00-18:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "剪髮",
+        "燙髮",
+        "染髮",
+        "護髮"
+      ],
+      "tags": [
+        "學生商圈",
+        "燙染"
+      ],
+      "description": "主打染髮、燙髮與護髮。",
+      "menus": [
+        {
+          "name": "不指定洗加剪",
+          "price": 499,
+          "currency": "TWD",
+          "note": "公開資訊所載方案，實際價格以店家為準"
+        }
+      ],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/151546804706458",
+        "instagram": "https://www.instagram.com/accord__hair",
+        "website": "https://instagram.com/accord__hair?igshid=OGQ5ZDc2ODk2ZA%3D%3D"
+      },
+      "location": {
+        "lat": 24.21769137,
+        "lng": 120.57944358
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "mikawa-hair",
+      "name": "MIKAWA 三川髮藝",
+      "category": "hair_salon",
+      "area": "沙鹿市區",
+      "address": "臺中市沙鹿區中山路495巷98號",
+      "phone": "04-2662-9111",
+      "openingHours": {
+        "monday": "10:30-19:00",
+        "tuesday": "10:30-19:00",
+        "wednesday": "10:30-19:00",
+        "thursday": null,
+        "friday": "10:30-19:00",
+        "saturday": "10:30-19:00",
+        "sunday": "10:30-19:00"
+      },
+      "closedDays": [
+        "thursday"
+      ],
+      "hoursNote": null,
+      "services": [
+        "洗髮",
+        "剪髮",
+        "染髮",
+        "燙髮",
+        "結構護髮",
+        "頭皮養護"
+      ],
+      "tags": [
+        "頭皮養護",
+        "質感髮廊"
+      ],
+      "description": "海線質感髮廊，主打專業頭皮養護管理。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "line_or_phone",
+        "url": "https://lin.ee/E8KYXJG"
+      },
+      "links": {
+        "instagram": "https://www.instagram.com/mikawa_hair_salon/"
+      },
+      "location": null,
+      "sourceUrls": [
+        "https://glowbook.tw/map/%E8%87%BA%E4%B8%AD%E5%B8%82/%E6%B2%99%E9%B9%BF%E5%8D%80/hair"
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "ns-hair-salon",
+      "name": "NS Hair Salon",
+      "category": "hair_salon",
+      "area": "靜宜・北勢",
+      "address": "臺中市沙鹿區英才路134號",
+      "phone": "0955-951-054",
+      "openingHours": {
+        "monday": null,
+        "tuesday": null,
+        "wednesday": null,
+        "thursday": null,
+        "friday": null,
+        "saturday": null,
+        "sunday": null
+      },
+      "closedDays": [],
+      "hoursNote": "採預約制，固定營業時間未公開，請透過LINE或電話預約",
+      "services": [
+        "剪髮",
+        "頭皮檢測",
+        "頭皮護理",
+        "結構式護髮"
+      ],
+      "tags": [
+        "預約制",
+        "頭皮護理",
+        "靜宜大學附近"
+      ],
+      "description": "採預約制，鄰近靜宜大學，提供剪髮、頭皮護理與結構式護髮。",
+      "menus": [
+        {
+          "name": "剪髮",
+          "price": 300,
+          "currency": "TWD",
+          "note": "公開來店資訊為300多元，實際價格以店家為準"
+        },
+        {
+          "name": "頭皮護理體驗",
+          "price": 1500,
+          "currency": "TWD",
+          "note": "公開來店資訊所載體驗價，實際價格以店家為準"
+        }
+      ],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "line_or_phone",
+        "url": "https://lin.ee/JnAUKK8"
+      },
+      "links": {
+        "instagram": "https://www.instagram.com/n.s_hair.salon"
+      },
+      "location": null,
+      "sourceUrls": [
+        "https://kikifunlife.com/en/ns_hair/"
+      ],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "venus-hair",
+      "name": "維娜斯髮藝美學",
+      "category": "hair_salon",
+      "area": "鎮南路周邊",
+      "address": "臺中市沙鹿區鎮南路二段524號",
+      "phone": "04-2663-0730",
+      "openingHours": {
+        "monday": "10:00-20:00",
+        "tuesday": "10:00-20:00",
+        "wednesday": null,
+        "thursday": "10:00-20:00",
+        "friday": "10:00-20:00",
+        "saturday": "10:00-20:00",
+        "sunday": "10:00-20:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "剪髮",
+        "燙髮",
+        "染髮",
+        "護髮",
+        "頭皮保養",
+        "縮毛矯正"
+      ],
+      "tags": [
+        "在地經營",
+        "縮毛矯正"
+      ],
+      "description": "在地經營多年的髮廊，提供修護燙、剪、染、護髮與頭皮保養。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/784115948271245",
+        "website": "https://venus-hair.com/"
+      },
+      "location": {
+        "lat": 24.23364454,
+        "lng": 120.56226995
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "groundzero-shalu",
+      "name": "光俐落男士沙龍 沙鹿店",
+      "category": "hair_salon",
+      "area": "沙鹿市區",
+      "address": "臺中市沙鹿區光榮街83巷2號1樓",
+      "phone": "04-2665-6600",
+      "openingHours": {
+        "monday": "11:00-21:00",
+        "tuesday": "11:00-21:00",
+        "wednesday": "11:00-21:00",
+        "thursday": "11:00-21:00",
+        "friday": "11:00-21:00",
+        "saturday": "11:00-21:00",
+        "sunday": "11:00-21:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "男士理髮"
+      ],
+      "tags": [
+        "男士專門",
+        "理髮廳"
+      ],
+      "description": "男士理髮廳 GroundZero Men's Saloon 的沙鹿店。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "website": "https://slickbarbershop.tw/location/GZ-Shalu.html"
+      },
+      "location": {
+        "lat": 24.24305421,
+        "lng": 120.56476781
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "valo-hair",
+      "name": "Valo Hair Salon",
+      "category": "hair_salon",
+      "area": "沙鹿市區",
+      "address": "臺中市沙鹿區光榮街45號1樓",
+      "phone": "0936-329-822",
+      "openingHours": {
+        "monday": "11:00-18:00",
+        "tuesday": null,
+        "wednesday": "11:00-18:00",
+        "thursday": "11:00-18:00",
+        "friday": "11:00-18:00",
+        "saturday": "11:00-18:00",
+        "sunday": "11:00-18:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "剪髮",
+        "燙髮",
+        "染髮"
+      ],
+      "tags": [
+        "一人服務制",
+        "預約制"
+      ],
+      "description": "一人服務制的髮型設計工作室，採預約制。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "line_or_phone",
+        "url": "https://lin.ee/T0jtN4n"
+      },
+      "links": {
+        "website": "https://lin.ee/T0jtN4n"
+      },
+      "location": {
+        "lat": 24.24320788,
+        "lng": 120.56322557
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nubis-hair",
+      "name": "Nubis 努比斯美髮沙龍",
+      "category": "hair_salon",
+      "area": "向上路周邊",
+      "address": "臺中市沙鹿區向上路七段20號",
+      "phone": "04-2636-0992",
+      "openingHours": {
+        "monday": "09:00-01:00",
+        "tuesday": "09:00-01:00",
+        "wednesday": null,
+        "thursday": "09:00-01:00",
+        "friday": "09:00-01:00",
+        "saturday": "09:00-01:00",
+        "sunday": "09:00-01:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "剪髮",
+        "燙髮",
+        "染髮",
+        "接髮",
+        "美容美體",
+        "美甲",
+        "美睫"
+      ],
+      "tags": [
+        "複合式經營",
+        "夜間服務"
+      ],
+      "description": "複合式經營，提供剪燙染、接髮、美容美體、美甲與美睫。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "line_or_phone",
+        "url": "https://lin.ee/Lq98waO"
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/767109636479778",
+        "instagram": "https://www.instagram.com/nubis0426360992",
+        "website": "https://lin.ee/Lq98waO"
+      },
+      "location": {
+        "lat": 24.20494,
+        "lng": 120.56613
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "densen-wzj",
+      "name": "點線電髮 W.Z.J",
+      "category": "hair_salon",
+      "area": "平西路周邊",
+      "address": "臺中市沙鹿區平西路140號",
+      "phone": "04-2633-0500",
+      "openingHours": {
+        "monday": null,
+        "tuesday": "10:30-19:30",
+        "wednesday": "10:30-19:30",
+        "thursday": "10:30-19:30",
+        "friday": "10:30-19:30",
+        "saturday": "10:30-19:30",
+        "sunday": "10:30-18:30"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "剪髮",
+        "燙髮",
+        "染髮",
+        "漂髮",
+        "縮毛矯正",
+        "頭皮養護",
+        "護髮"
+      ],
+      "tags": [
+        "預約制",
+        "漂染",
+        "店貓"
+      ],
+      "description": "漂燙染專門髮廊，全預約制，店內有店貓。",
+      "menus": [],
+      "priceLevel": 2,
+      "rating": null,
+      "booking": {
+        "method": "line_or_phone",
+        "url": "https://lin.ee/IOZt9We"
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/262812066915664",
+        "instagram": "https://www.instagram.com/densen_salon_w.z.j_",
+        "website": "https://lin.ee/IOZt9We"
+      },
+      "location": {
+        "lat": 24.20835599,
+        "lng": 120.56857823
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "px-hair-salon",
+      "name": "P-X Hair Salon",
+      "category": "hair_salon",
+      "area": "鎮南路周邊",
+      "address": "臺中市沙鹿區鎮南路二段377號",
+      "phone": "04-2635-9926",
+      "openingHours": {
+        "monday": "10:00-20:00",
+        "tuesday": null,
+        "wednesday": "10:00-20:00",
+        "thursday": "10:00-20:00",
+        "friday": "10:00-20:00",
+        "saturday": "10:00-20:00",
+        "sunday": "10:00-18:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "剪髮",
+        "燙髮",
+        "染髮"
+      ],
+      "tags": [
+        "專業燙染"
+      ],
+      "description": "沙鹿在地髮廊，主打專業燙染。",
+      "menus": [],
+      "priceLevel": 2,
+      "rating": {
+        "score": 4.9,
+        "reviewCount": 133
+      },
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/884440031591917",
+        "website": "https://www.google.com/search?q=px+hair+salon&rlz=1C1RLNS_zh-TWTW842TW842&oq=PX+ha&aqs=chrome.3.69i57j0l5.9691j0j8&sourceid=chrome&ie=UTF-8"
+      },
+      "location": {
+        "lat": 24.22870013,
+        "lng": 120.56690383
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "xiangyue-zhennan",
+      "name": "享悅漫活 鎮南店",
+      "category": "hair_salon",
+      "area": "鎮南路周邊",
+      "address": "臺中市沙鹿區鎮南路二段609號1樓",
+      "phone": "04-2636-0936",
+      "openingHours": {
+        "monday": "12:00-18:00",
+        "tuesday": "12:00-18:00",
+        "wednesday": "12:00-18:00",
+        "thursday": "12:00-18:00",
+        "friday": "12:00-18:00",
+        "saturday": "12:00-18:00",
+        "sunday": "12:00-18:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "洗髮",
+        "美髮服務"
+      ],
+      "tags": [
+        "夜間洗髮"
+      ],
+      "description": "提供夜間洗髮等美髮服務。",
+      "menus": [],
+      "priceLevel": 2,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "website": "https://www.goangyih.com/"
+      },
+      "location": {
+        "lat": 24.23429311,
+        "lng": 120.55969971
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "yuan-hair-salon",
+      "name": "緣 Hair Salon",
+      "category": "hair_salon",
+      "area": "靜宜・北勢",
+      "address": "臺中市沙鹿區北勢東路251號1樓",
+      "phone": "0902-173-838",
+      "openingHours": {
+        "monday": "11:00-20:00",
+        "tuesday": "11:00-20:00",
+        "wednesday": "11:00-20:00",
+        "thursday": "11:00-20:00",
+        "friday": "11:00-20:00",
+        "saturday": "11:00-20:00",
+        "sunday": "11:00-20:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "剪髮",
+        "染髮",
+        "縮毛矯正"
+      ],
+      "tags": [
+        "學生商圈",
+        "燙染"
+      ],
+      "description": "位於北勢東路，提供剪髮、染髮與縮毛矯正。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/1140162499183697",
+        "instagram": "https://www.instagram.com/yuan_hair.salon",
+        "website": "https://www.instagram.com/yuan_hair.salon?igsh=YTFob3I0enBjZ2ts"
+      },
+      "location": {
+        "lat": 24.21467003,
+        "lng": 120.57979196
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "pm-hair",
+      "name": "Pm髮妝 沙鹿夜間洗髮",
+      "category": "hair_salon",
+      "area": "鎮南路周邊",
+      "address": "臺中市沙鹿區鎮南路一段233號",
+      "phone": "0926-528-975",
+      "openingHours": {
+        "monday": null,
+        "tuesday": null,
+        "wednesday": null,
+        "thursday": null,
+        "friday": null,
+        "saturday": null,
+        "sunday": null
+      },
+      "closedDays": [],
+      "hoursNote": "營業時間未公開，請先電話確認",
+      "services": [
+        "洗髮",
+        "美髮服務"
+      ],
+      "tags": [
+        "夜間洗髮"
+      ],
+      "description": "提供夜間洗髮服務的髮廊。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {},
+      "location": {
+        "lat": 24.20993733,
+        "lng": 120.57326327
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "nafei-hair",
+      "name": "娜妃髮藝",
+      "category": "hair_salon",
+      "area": "自強路周邊",
+      "address": "臺中市沙鹿區自強路367號",
+      "phone": "0930-686-520",
+      "openingHours": {
+        "monday": "11:00-19:00",
+        "tuesday": "10:00-19:00",
+        "wednesday": "10:00-19:00",
+        "thursday": "11:00-19:00",
+        "friday": "10:00-19:00",
+        "saturday": "10:00-19:00",
+        "sunday": "10:00-17:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "剪髮",
+        "燙髮",
+        "染髮",
+        "彩妝造型",
+        "霧眉",
+        "熱蠟美肌"
+      ],
+      "tags": [
+        "多元服務"
+      ],
+      "description": "提供染、燙、剪、彩妝造型，以及霧眉與熱蠟美肌。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": {
+        "score": 5,
+        "reviewCount": 6
+      },
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/1654190158226810",
+        "instagram": "https://www.instagram.com/hotwaxing_shalu"
+      },
+      "location": {
+        "lat": 24.20670479,
+        "lng": 120.56073827
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "zhen-hair",
+      "name": "臻髮院",
+      "category": "hair_salon",
+      "area": "自強路周邊",
+      "address": "臺中市沙鹿區自強路218號",
+      "phone": "0923-673-697",
+      "openingHours": {
+        "monday": "09:00-19:00",
+        "tuesday": "09:00-19:00",
+        "wednesday": "09:00-19:00",
+        "thursday": "09:00-19:00",
+        "friday": "09:00-19:00",
+        "saturday": "09:00-19:00",
+        "sunday": null
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "美髮服務"
+      ],
+      "tags": [
+        "預約制"
+      ],
+      "description": "大多採預約制的在地髮廊。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/293227508219312"
+      },
+      "location": {
+        "lat": 24.20038952,
+        "lng": 120.56883591
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "jingcai-hair",
+      "name": "晶婇髮學",
+      "category": "hair_salon",
+      "area": "自強路周邊",
+      "address": "臺中市沙鹿區自強路17號",
+      "phone": "0975-820-685",
+      "openingHours": {
+        "monday": "10:00-19:00",
+        "tuesday": "10:00-19:00",
+        "wednesday": null,
+        "thursday": "10:00-19:00",
+        "friday": "10:00-19:00",
+        "saturday": "10:00-19:00",
+        "sunday": "10:00-19:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "美髮服務"
+      ],
+      "tags": [],
+      "description": "自強路周邊的在地髮廊。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {},
+      "location": {
+        "lat": 24.20875903,
+        "lng": 120.55762459
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "sidiya-hair",
+      "name": "絲蒂亞髮廊",
+      "category": "hair_salon",
+      "area": "平西路周邊",
+      "address": "臺中市沙鹿區平西路25號",
+      "phone": "0937-234-792",
+      "openingHours": {
+        "monday": "09:30-19:30",
+        "tuesday": "09:30-19:30",
+        "wednesday": "09:30-19:30",
+        "thursday": "09:30-19:30",
+        "friday": "09:30-19:30",
+        "saturday": "09:30-18:00",
+        "sunday": null
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "美髮服務"
+      ],
+      "tags": [],
+      "description": "平西路周邊的在地髮廊。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "website": "https://www.instagram.com/_ian_93_?igsh=bmFvaHZ3dmx2NmZ4"
+      },
+      "location": {
+        "lat": 24.20521109,
+        "lng": 120.56741378
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "bz-hair",
+      "name": "B'z Hair",
+      "category": "hair_salon",
+      "area": "自強路周邊",
+      "address": "臺中市沙鹿區自強路337號",
+      "phone": "04-2633-5268",
+      "openingHours": {
+        "monday": "11:00-19:00",
+        "tuesday": null,
+        "wednesday": "11:00-19:00",
+        "thursday": "11:00-19:00",
+        "friday": "11:00-19:00",
+        "saturday": "11:00-19:00",
+        "sunday": "11:00-19:00"
+      },
+      "closedDays": [],
+      "hoursNote": null,
+      "services": [
+        "美髮服務"
+      ],
+      "tags": [],
+      "description": "自強路周邊的在地髮廊。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {
+        "website": "https://www.instagram.com/bz_hair_/"
+      },
+      "location": {
+        "lat": 24.2065409,
+        "lng": 120.56173947
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    },
+    {
+      "id": "xin-meizhou-hair",
+      "name": "新美洲男女美髮",
+      "category": "hair_salon",
+      "area": "正英路周邊",
+      "address": "臺中市沙鹿區正英路19號",
+      "phone": "04-2632-4893",
+      "openingHours": {
+        "monday": null,
+        "tuesday": null,
+        "wednesday": null,
+        "thursday": null,
+        "friday": null,
+        "saturday": null,
+        "sunday": null
+      },
+      "closedDays": [],
+      "hoursNote": "營業時間未公開，請先電話確認",
+      "services": [
+        "美髮服務"
+      ],
+      "tags": [
+        "男女美髮"
+      ],
+      "description": "提供男女美髮服務的在地店家。",
+      "menus": [],
+      "priceLevel": null,
+      "rating": null,
+      "booking": {
+        "method": "phone",
+        "url": null
+      },
+      "links": {},
+      "location": {
+        "lat": 24.21133559,
+        "lng": 120.57192012
+      },
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-17"
+    }
+  ]
+}
