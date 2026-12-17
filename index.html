@@ -108,18 +108,40 @@
 
                     <div class="price-form">
 
-                        <div class="price-item">
-                            <label for="filterArea">地區</label>
-                            <select id="filterArea">
-                                <option value="">全部地區</option>
-                            </select>
+                        <div class="price-item area-multi-item">
+                            <label id="filterAreaLabel">地區</label>
+                            <div class="multi-select" id="areaMultiSelect">
+                                <button type="button" class="multi-select-toggle" id="areaDropdownToggle"
+                                    aria-expanded="false" aria-labelledby="filterAreaLabel areaDropdownToggle">
+                                    <span id="areaSelectedText" class="multi-select-text">全部地區</span>
+                                    <span class="multi-select-arrow" aria-hidden="true">∨</span>
+                                </button>
+                                <div class="multi-select-panel" id="areaDropdownPanel" hidden>
+                                    <div class="multi-select-options" id="areaCheckboxList"></div>
+                                    <div class="multi-select-footer">
+                                        <button type="button" class="multi-select-clear"
+                                            id="clearAreaBtn">清除勾選</button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="price-item">
-                            <label for="filterService">服務項目</label>
-                            <select id="filterService">
-                                <option value="">全部服務</option>
-                            </select>
+                        <div class="price-item service-multi-item">
+                            <label id="filterServiceLabel">服務項目</label>
+                            <div class="multi-select" id="serviceMultiSelect">
+                                <button type="button" class="multi-select-toggle" id="serviceDropdownToggle"
+                                    aria-expanded="false" aria-labelledby="filterServiceLabel serviceDropdownToggle">
+                                    <span id="serviceSelectedText" class="multi-select-text">全部服務</span>
+                                    <span class="multi-select-arrow" aria-hidden="true">∨</span>
+                                </button>
+                                <div class="multi-select-panel" id="serviceDropdownPanel" hidden>
+                                    <div class="multi-select-options" id="serviceCheckboxList"></div>
+                                    <div class="multi-select-footer">
+                                        <button type="button" class="multi-select-clear"
+                                            id="clearServiceBtn">清除勾選</button>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="price-item">

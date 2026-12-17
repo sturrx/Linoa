@@ -34,10 +34,12 @@ const BOOKING_METHOD_LABELS = {
 // State
 let allSalons = [];
 let filteredSalons = [];
-let currentTabArea = "";
+let currentTabMode = "all"; // "all" | "favorites" | ""
 let showAllCards = false;
 let currentDetailSalon = null;
 let favoriteIds = new Set(JSON.parse(localStorage.getItem("linoaFavoriteSalons") || "[]"));
+let selectedAreas = new Set();
+let selectedServices = new Set();
 
 
 // ----------------------------------
@@ -48,6 +50,14 @@ const customModal = document.getElementById("customModal");
 const customModalText = document.getElementById("customModalText");
 const customModalActions = document.getElementById("customModalActions");
 const customToast = document.getElementById("customToast");
+
+const areaMultiSelect = document.getElementById("areaMultiSelect");
+const areaDropdownToggle = document.getElementById("areaDropdownToggle");
+const areaDropdownPanel = document.getElementById("areaDropdownPanel");
+
+const serviceMultiSelect = document.getElementById("serviceMultiSelect");
+const serviceDropdownToggle = document.getElementById("serviceDropdownToggle");
+const serviceDropdownPanel = document.getElementById("serviceDropdownPanel");
 
 let toastTimer = null;
 
@@ -79,6 +89,13 @@ function showConfirmModal(message) {
         document.getElementById("modalOkBtn").addEventListener("click", () => cleanup(true), { once: true });
         document.getElementById("modalCancelBtn").addEventListener("click", () => cleanup(false), { once: true });
     });
+}
+
+function closeAllDropdowns() {
+    areaDropdownPanel.hidden = true;
+    areaDropdownToggle.setAttribute("aria-expanded", "false");
+    serviceDropdownPanel.hidden = true;
+    serviceDropdownToggle.setAttribute("aria-expanded", "false");
 }
 
 
@@ -131,15 +148,19 @@ function renderMetaInfo(meta) {
 }
 
 function populateFilterOptions(salons) {
-    const areaSelect = document.getElementById("filterArea");
-    const serviceSelect = document.getElementById("filterService");
+    const areaList = document.getElementById("areaCheckboxList");
+    const serviceList = document.getElementById("serviceCheckboxList");
 
     const areas = [...new Set(salons.map((s) => s.area).filter(Boolean))];
+    areaList.innerHTML = "";
     areas.forEach((area) => {
-        const opt = document.createElement("option");
-        opt.value = area;
-        opt.textContent = area;
-        areaSelect.appendChild(opt);
+        const label = document.createElement("label");
+        label.className = "multi-select-option";
+        label.innerHTML = `
+            <input type="checkbox" value="${escapeHtml(area)}">
+            <span>${escapeHtml(area)}</span>
+        `;
+        areaList.appendChild(label);
     });
 
     const serviceSet = new Set();
@@ -148,11 +169,55 @@ function populateFilterOptions(salons) {
             s.services.forEach((svc) => serviceSet.add(svc));
         }
     });
+
+    serviceList.innerHTML = "";
     [...serviceSet].forEach((svc) => {
-        const opt = document.createElement("option");
-        opt.value = svc;
-        opt.textContent = svc;
-        serviceSelect.appendChild(opt);
+        const label = document.createElement("label");
+        label.className = "multi-select-option";
+        label.innerHTML = `
+            <input type="checkbox" value="${escapeHtml(svc)}">
+            <span>${escapeHtml(svc)}</span>
+        `;
+        serviceList.appendChild(label);
+    });
+}
+
+function updateToggleText(elId, set, defaultLabel) {
+    const textEl = document.getElementById(elId);
+    if (set.size === 0) {
+        textEl.textContent = defaultLabel;
+        return;
+    }
+    const list = [...set];
+    textEl.textContent = list.length <= 2 ? list.join("、") : `${list.slice(0, 2).join("、")} +${list.length - 2}`;
+}
+
+function updateAreaToggleText() {
+    updateToggleText("areaSelectedText", selectedAreas, "全部地區");
+}
+
+function updateServiceToggleText() {
+    updateToggleText("serviceSelectedText", selectedServices, "全部服務");
+}
+
+function syncAreaTabs() {
+    document.querySelectorAll("#areaTabs .tab-button").forEach((btn) => {
+        const area = btn.dataset.area;
+        if (currentTabMode === "favorites") {
+            btn.classList.toggle("active", area === "favorites");
+        } else if (selectedAreas.size === 0) {
+            btn.classList.toggle("active", area === "");
+        } else if (selectedAreas.size === 1) {
+            btn.classList.toggle("active", selectedAreas.has(area));
+        } else {
+            btn.classList.remove("active");
+        }
+    });
+}
+
+function syncAreaCheckboxes() {
+    document.querySelectorAll('#areaCheckboxList input[type="checkbox"]').forEach((cb) => {
+        cb.checked = selectedAreas.has(cb.value);
     });
 }
 
@@ -209,22 +274,22 @@ function formatRating(rating) {
 // ----------------------------------
 
 function applyFilters() {
-    const selectArea = document.getElementById("filterArea").value;
-    const selectService = document.getElementById("filterService").value;
+    const areas = [...selectedAreas];
+    const services = [...selectedServices];
     const keyword = document.getElementById("filterKeyword").value.trim().toLowerCase();
     const ratedOnly = document.getElementById("filterRatedOnly").checked;
 
-    const effectiveArea = currentTabArea === "favorites" ? "favorites" : (selectArea || currentTabArea);
-
     filteredSalons = allSalons.filter((salon) => {
-        if (effectiveArea === "favorites") {
+        if (currentTabMode === "favorites") {
             if (!favoriteIds.has(salon.id)) return false;
-        } else if (effectiveArea && salon.area !== effectiveArea) {
+        } else if (areas.length > 0 && !selectedAreas.has(salon.area)) {
             return false;
         }
 
-        if (selectService && (!Array.isArray(salon.services) || !salon.services.includes(selectService))) {
-            return false;
+        if (services.length > 0) {
+            if (!Array.isArray(salon.services) || !services.every((svc) => salon.services.includes(svc))) {
+                return false;
+            }
         }
 
         if (ratedOnly && !(salon.rating && typeof salon.rating.score === "number")) {
@@ -248,14 +313,14 @@ function applyFilters() {
     });
 
     renderSalonCards();
-    updateStatusText(effectiveArea, selectService, keyword, ratedOnly);
+    updateStatusText(areas, services, keyword, ratedOnly);
 }
 
-function updateStatusText(area, service, keyword, ratedOnly) {
+function updateStatusText(areas, services, keyword, ratedOnly) {
     const statusParts = [];
-    if (area === "favorites") statusParts.push("我的收藏");
-    else if (area) statusParts.push(`地區：${area}`);
-    if (service) statusParts.push(`服務：${service}`);
+    if (currentTabMode === "favorites") statusParts.push("我的收藏");
+    else if (areas.length > 0) statusParts.push(`地區：${areas.join("、")}`);
+    if (services.length > 0) statusParts.push(`服務：${services.join("、")}`);
     if (keyword) statusParts.push(`關鍵字：「${keyword}」`);
     if (ratedOnly) statusParts.push("僅顯示有評分");
 
@@ -342,17 +407,22 @@ function renderSalonCards() {
 }
 
 function resetAllFilters() {
-    document.getElementById("filterArea").value = "";
-    document.getElementById("filterService").value = "";
     document.getElementById("filterKeyword").value = "";
     document.getElementById("filterRatedOnly").checked = false;
-    currentTabArea = "";
+    currentTabMode = "all";
     showAllCards = false;
 
-    document.querySelectorAll("#areaTabs .tab-button").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.area === "");
+    selectedAreas.clear();
+    selectedServices.clear();
+
+    syncAreaCheckboxes();
+    document.querySelectorAll('#serviceCheckboxList input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
     });
 
+    updateAreaToggleText();
+    updateServiceToggleText();
+    syncAreaTabs();
     applyFilters();
 }
 
@@ -551,22 +621,9 @@ function toggleFavorite(salonId) {
 
 document.getElementById("searchButton").addEventListener("click", () => {
     showAllCards = false;
+    closeAllDropdowns();
     applyFilters();
     document.getElementById("salons").scrollIntoView({ behavior: "smooth" });
-});
-
-document.getElementById("filterArea").addEventListener("change", () => {
-    currentTabArea = document.getElementById("filterArea").value;
-    document.querySelectorAll("#areaTabs .tab-button").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.area === currentTabArea);
-    });
-    showAllCards = false;
-    applyFilters();
-});
-
-document.getElementById("filterService").addEventListener("change", () => {
-    showAllCards = false;
-    applyFilters();
 });
 
 document.getElementById("filterKeyword").addEventListener("input", () => {
@@ -586,15 +643,22 @@ document.getElementById("areaTabs").addEventListener("click", (e) => {
     const btn = e.target.closest(".tab-button");
     if (!btn) return;
 
-    document.querySelectorAll("#areaTabs .tab-button").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    currentTabArea = btn.dataset.area;
-    if (currentTabArea !== "favorites") {
-        document.getElementById("filterArea").value = currentTabArea;
+    const area = btn.dataset.area;
+    if (area === "favorites") {
+        currentTabMode = "favorites";
+        selectedAreas.clear();
+    } else if (area === "") {
+        currentTabMode = "all";
+        selectedAreas.clear();
     } else {
-        document.getElementById("filterArea").value = "";
+        currentTabMode = "all";
+        selectedAreas.clear();
+        selectedAreas.add(area);
     }
+
+    syncAreaCheckboxes();
+    updateAreaToggleText();
+    syncAreaTabs();
     showAllCards = false;
     applyFilters();
 });
@@ -614,6 +678,79 @@ document.getElementById("salonGrid").addEventListener("click", (e) => {
     const detailTrigger = e.target.closest("[data-open-detail]");
     if (detailTrigger) {
         openDetailModal(detailTrigger.dataset.openDetail);
+    }
+});
+
+// Area Multi-select
+areaDropdownToggle.addEventListener("click", () => {
+    const willOpen = areaDropdownPanel.hidden;
+    closeAllDropdowns();
+    areaDropdownPanel.hidden = !willOpen;
+    areaDropdownToggle.setAttribute("aria-expanded", String(willOpen));
+});
+
+document.getElementById("areaCheckboxList").addEventListener("change", (e) => {
+    const cb = e.target;
+    if (cb.type !== "checkbox") return;
+
+    currentTabMode = "all";
+    if (cb.checked) {
+        selectedAreas.add(cb.value);
+    } else {
+        selectedAreas.delete(cb.value);
+    }
+    updateAreaToggleText();
+    syncAreaTabs();
+    showAllCards = false;
+    applyFilters();
+});
+
+document.getElementById("clearAreaBtn").addEventListener("click", () => {
+    selectedAreas.clear();
+    currentTabMode = "all";
+    syncAreaCheckboxes();
+    updateAreaToggleText();
+    syncAreaTabs();
+    showAllCards = false;
+    applyFilters();
+});
+
+// Service Multi-select
+serviceDropdownToggle.addEventListener("click", () => {
+    const willOpen = serviceDropdownPanel.hidden;
+    closeAllDropdowns();
+    serviceDropdownPanel.hidden = !willOpen;
+    serviceDropdownToggle.setAttribute("aria-expanded", String(willOpen));
+});
+
+document.getElementById("serviceCheckboxList").addEventListener("change", (e) => {
+    const cb = e.target;
+    if (cb.type !== "checkbox") return;
+
+    if (cb.checked) {
+        selectedServices.add(cb.value);
+    } else {
+        selectedServices.delete(cb.value);
+    }
+    updateServiceToggleText();
+    showAllCards = false;
+    applyFilters();
+});
+
+document.getElementById("clearServiceBtn").addEventListener("click", () => {
+    selectedServices.clear();
+    document.querySelectorAll('#serviceCheckboxList input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
+    });
+    updateServiceToggleText();
+    showAllCards = false;
+    applyFilters();
+});
+
+// Close dropdowns when clicking outside
+document.addEventListener("click", (e) => {
+    if (!areaMultiSelect.contains(e.target) && !serviceMultiSelect.contains(e.target)) {
+        closeAllDropdowns();
     }
 });
 
